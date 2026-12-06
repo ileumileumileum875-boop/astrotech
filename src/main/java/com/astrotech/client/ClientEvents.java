@@ -21,7 +21,9 @@ public class ClientEvents {
     public static class ModBusEvents {
         @SubscribeEvent
         public static void registerParticles(RegisterParticleProvidersEvent event) {
-            event.registerSpriteSet(ModParticles.ASTRO_SPARK.get(), AstroSparkParticle.Provider::new);
+            if (ModParticles.ASTRO_SPARK.isPresent()) {
+                event.registerSpriteSet(ModParticles.ASTRO_SPARK.get(), AstroSparkParticle.Provider::new);
+            }
         }
     }
 

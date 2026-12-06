@@ -1,0 +1,25 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.astro_suit.idle_spin": {
+			"loop": true,
+			"bones": {
+				"chest_core": {
+					"rotation": {
+						"vector": [0, 0, "query.anim_time * 720"]
+					}
+				},
+				"back_ring_outer": {
+					"rotation": {
+						"vector": [0, 0, "query.anim_time * -270"]
+					}
+				},
+				"back_ring_inner": {
+					"rotation": {
+						"vector": [0, 0, "query.anim_time * 540"]
+					}
+				}
+			}
+		}
+	}
+}

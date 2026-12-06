@@ -4,11 +4,9 @@ license="MIT"
 
 [[mods]]
 modId="astrotech"
-version="${mod_version}
+version="1.0.0"
 displayName="Astro Tech: Anti-Gravity Suit"
-description='''
-High-detail 3D Astro Anti-Gravity Armor with spinning orange energy core and flight system.
-'''
+description="High-detail 3D Astro Anti-Gravity Armor with spinning orange energy core and flight system."
 
 [[dependencies.astrotech]]
     modId="forge"

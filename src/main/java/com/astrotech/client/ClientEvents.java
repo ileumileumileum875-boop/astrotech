@@ -41,7 +41,7 @@ public class ClientEvents {
             boolean wearing = AstroFlightHandler.isWearingSuit(player);
             boolean altDown = false;
 
-            if (wearing && mc.screen == null) {
+            if (wearing && mc.screen == null && mc.getWindow() != null) {
                 long window = mc.getWindow().getWindow();
                 altDown = InputConstants.isKeyDown(window, GLFW.GLFW_KEY_LEFT_ALT)
                        || InputConstants.isKeyDown(window, GLFW.GLFW_KEY_RIGHT_ALT);
@@ -49,9 +49,12 @@ public class ClientEvents {
 
             player.getPersistentData().putBoolean("astrotech_boost", altDown);
 
-            if (altDown != lastBoostState) {
+            if (altDown != lastBoostState && mc.getConnection() != null) {
                 lastBoostState = altDown;
-                ModNetwork.CHANNEL.sendToServer(new BoostStatePacket(altDown));
+                try {
+                    ModNetwork.CHANNEL.sendToServer(new BoostStatePacket(altDown));
+                } catch (Exception ignored) {
+                }
             }
         }
     }

@@ -25,21 +25,30 @@ public class AstroSparkParticle extends TextureSheetParticle {
         this.rCol = 1.0F;
         this.gCol = 0.72F + this.random.nextFloat() * 0.25F;
         this.bCol = 0.2F;
-        this.setSpriteFromAge(sprites);
+        if (this.sprites != null) {
+            try {
+                this.setSpriteFromAge(this.sprites);
+            } catch (Exception ignored) {
+                this.remove();
+            }
+        }
     }
 
     @Override
     public void tick() {
         super.tick();
-        if (!this.removed) {
-            this.setSpriteFromAge(this.sprites);
+        if (!this.removed && this.sprites != null) {
+            try {
+                this.setSpriteFromAge(this.sprites);
+            } catch (Exception ignored) {
+                this.remove();
+            }
             this.alpha = 1.0F - ((float) this.age / (float) this.lifetime);
         }
     }
 
     @Override
     public int getLightColor(float partialTick) {
-        // Full-bright glowing orange plasma
         return 15728880;
     }
 

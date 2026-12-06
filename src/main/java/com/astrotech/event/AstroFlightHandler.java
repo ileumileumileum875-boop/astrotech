@@ -18,13 +18,15 @@ import net.minecraftforge.fml.common.Mod;
 public class AstroFlightHandler {
 
     public static boolean isWearingSuit(Player player) {
-        return player.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.ASTRO_CHESTPLATE.get());
+        return player != null && player.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.ASTRO_CHESTPLATE.get());
     }
 
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
         Player player = event.player;
+        if (player == null) return;
+
         boolean wearing = isWearingSuit(player);
 
         if (wearing) {
@@ -75,56 +77,61 @@ public class AstroFlightHandler {
             if (player.zza < -0.05F) {
                 look = look.scale(-0.7);
             }
-            Vec3 burstVel = new Vec3(look.x * 1.65, look.y * 1.45, look.z * 1.65);
+            Vec3 burstVel = new Vec3(look.x * 1.75, look.y * 1.50, look.z * 1.75);
             player.setDeltaMovement(burstVel);
             player.hurtMarked = true;
         } else {
             Vec3 current = player.getDeltaMovement();
-            player.setDeltaMovement(current.scale(0.28));
+            player.setDeltaMovement(current.scale(0.25));
         }
     }
 
     private static void spawnCustomParticles(ServerLevel level, Player player, boolean intense) {
-        ParticleOptions spark = ModParticles.ASTRO_SPARK.isPresent()
-                ? ModParticles.ASTRO_SPARK.get()
-                : ParticleTypes.FLAME;
+        try {
+            ParticleOptions spark = ModParticles.ASTRO_SPARK.isPresent()
+                    ? ModParticles.ASTRO_SPARK.get()
+                    : ParticleTypes.FLAME;
 
-        RandomSource rand = player.getRandom();
-        Vec3 look = player.getLookAngle();
-        Vec3 forward = new Vec3(look.x, 0, look.z).normalize();
-        if (forward.lengthSqr() < 1.0E-4) {
-            forward = new Vec3(0, 0, 1);
-        }
-        Vec3 right = new Vec3(-forward.z, 0, forward.x);
+            RandomSource rand = player.getRandom();
+            Vec3 look = player.getLookAngle();
+            Vec3 forward = new Vec3(look.x, 0, look.z);
+            if (forward.lengthSqr() < 1.0E-4) {
+                forward = new Vec3(0, 0, 1);
+            } else {
+                forward = forward.normalize();
+            }
+            Vec3 right = new Vec3(-forward.z, 0, forward.x);
 
-        double chestY = player.getY() + 1.15;
-        Vec3 corePos = new Vec3(player.getX(), chestY, player.getZ()).add(forward.scale(0.45));
-        Vec3 backPos = new Vec3(player.getX(), chestY + 0.05, player.getZ()).subtract(forward.scale(0.42));
+            double chestY = player.getY() + 1.15;
+            Vec3 corePos = new Vec3(player.getX(), chestY, player.getZ()).add(forward.scale(0.45));
+            Vec3 backPos = new Vec3(player.getX(), chestY + 0.05, player.getZ()).subtract(forward.scale(0.42));
 
-        int coreCount = intense ? 6 : 1;
-        for (int i = 0; i < coreCount; i++) {
-            double angle = rand.nextDouble() * Math.PI * 2.0;
-            double radius = intense ? 0.28 : 0.14;
-            Vec3 offset = right.scale(Math.cos(angle) * radius).add(0, Math.sin(angle) * radius, 0);
-            Vec3 p = corePos.add(offset);
-            level.sendParticles(spark,
-                    p.x, p.y, p.z, 1,
-                    forward.x * 0.12, (rand.nextDouble() - 0.5) * 0.08, forward.z * 0.12,
-                    intense ? 0.08 : 0.02);
-        }
+            int coreCount = intense ? 6 : 1;
+            for (int i = 0; i < coreCount; i++) {
+                double angle = rand.nextDouble() * Math.PI * 2.0;
+                double radius = intense ? 0.28 : 0.14;
+                Vec3 offset = right.scale(Math.cos(angle) * radius).add(0, Math.sin(angle) * radius, 0);
+                Vec3 p = corePos.add(offset);
+                level.sendParticles(spark,
+                        p.x, p.y, p.z, 1,
+                        forward.x * 0.12, (rand.nextDouble() - 0.5) * 0.08, forward.z * 0.12,
+                        intense ? 0.08 : 0.02);
+            }
 
-        int wheelCount = intense ? 14 : 2;
-        for (int i = 0; i < wheelCount; i++) {
-            double angle = rand.nextDouble() * Math.PI * 2.0;
-            double radius = intense ? (0.45 + rand.nextDouble() * 0.65) : (0.55 + rand.nextDouble() * 0.35);
-            Vec3 offset = right.scale(Math.cos(angle) * radius).add(0, Math.sin(angle) * radius, 0);
-            Vec3 p = backPos.add(offset);
-            level.sendParticles(spark,
-                    p.x, p.y, p.z, 1,
-                    -forward.x * (intense ? 0.25 : 0.05),
-                    (rand.nextDouble() - 0.5) * 0.12,
-                    -forward.z * (intense ? 0.25 : 0.05),
-                    intense ? 0.12 : 0.02);
+            int wheelCount = intense ? 14 : 2;
+            for (int i = 0; i < wheelCount; i++) {
+                double angle = rand.nextDouble() * Math.PI * 2.0;
+                double radius = intense ? (0.45 + rand.nextDouble() * 0.65) : (0.55 + rand.nextDouble() * 0.35);
+                Vec3 offset = right.scale(Math.cos(angle) * radius).add(0, Math.sin(angle) * radius, 0);
+                Vec3 p = backPos.add(offset);
+                level.sendParticles(spark,
+                        p.x, p.y, p.z, 1,
+                        -forward.x * (intense ? 0.25 : 0.05),
+                        (rand.nextDouble() - 0.5) * 0.12,
+                        -forward.z * (intense ? 0.25 : 0.05),
+                        intense ? 0.12 : 0.02);
+            }
+        } catch (Exception ignored) {
         }
     }
 }

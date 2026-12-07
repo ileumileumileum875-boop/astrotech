@@ -25,8 +25,8 @@ public class AstroFlightHandler {
     public static Vec3 getWheelCenterPos(Player player) {
         float bodyYawRad = player.yBodyRot * Mth.DEG_TO_RAD;
         Vec3 forward = new Vec3(-Mth.sin(bodyYawRad), 0.0, Mth.cos(bodyYawRad)).normalize();
-        // Matches wheel_center = [0, 18.5, 6.8] in geo model (~0.46 blocks behind body center, y + 1.15)
-        return new Vec3(player.getX(), player.getY() + 1.15, player.getZ()).subtract(forward.scale(0.46));
+        // Matches wheel_center = [0, 18.5, 7.6] in geo model (~0.48 blocks behind body center, y + 1.15)
+        return new Vec3(player.getX(), player.getY() + 1.15, player.getZ()).subtract(forward.scale(0.48));
     }
 
     public static Vec3 getCoreCenterPos(Player player) {
@@ -137,7 +137,7 @@ public class AstroFlightHandler {
             Vec3 forward = new Vec3(-Mth.sin(bodyYawRad), 0.0, Mth.cos(bodyYawRad)).normalize();
             Vec3 right = new Vec3(-forward.z, 0.0, forward.x);
 
-            // 1) Small Core Sparks: ONLY around the front chest core, hovering tightly near it without scattering far
+            // 1) Small Core Sparks: ONLY around the front chest core
             Vec3 corePos = getCoreCenterPos(player);
             int coreCount = accelMode ? 5 : 2;
             for (int i = 0; i < coreCount; i++) {
@@ -145,7 +145,6 @@ public class AstroFlightHandler {
                 double radius = 0.08 + rand.nextDouble() * 0.11;
                 Vec3 offset = right.scale(Math.cos(angle) * radius).add(0.0, Math.sin(angle) * radius, 0.0);
                 Vec3 p = corePos.add(offset);
-                // Very low velocity so particles hover right around the core
                 level.sendParticles(coreSpark,
                         p.x, p.y, p.z, 1,
                         (rand.nextDouble() - 0.5) * 0.015,
@@ -154,21 +153,19 @@ public class AstroFlightHandler {
                         0.005);
             }
 
-            // 2) New Thin Elongated Streak Particle: Dead center of the back anti-gravity wheel,
-            //    rotating in sync with the wheel and leaving a continuous trail line when moving!
+            // 2) Thin Elongated Streak Particle: Dead center of the back anti-gravity wheel,
+            //    rotating with the wheel and leaving a continuous glowing line when moving
             Vec3 wheelCenter = getWheelCenterPos(player);
             double ticks = (System.currentTimeMillis() % 1000000L) / 50.0;
-            double wheelSpeed = accelMode ? 1.25 : 0.35;
+            double wheelSpeed = accelMode ? 1.35 : 0.36;
             double wheelAngle = -(ticks * wheelSpeed);
 
-            // Rotating ring right at the center hub of the anti-gravity wheel (4 points spinning with the wheel)
             int hubPoints = accelMode ? 6 : 4;
             double hubRadius = accelMode ? 0.10 : 0.07;
             for (int i = 0; i < hubPoints; i++) {
                 double a = wheelAngle + (i * (Math.PI * 2.0 / hubPoints));
                 Vec3 radial = right.scale(Math.cos(a) * hubRadius).add(0.0, Math.sin(a) * hubRadius, 0.0);
                 Vec3 sp = wheelCenter.add(radial);
-                // Tangential velocity matching the wheel's spin
                 Vec3 tangent = right.scale(-Math.sin(a) * 0.03).add(0.0, Math.cos(a) * 0.03, 0.0);
                 level.sendParticles(wheelStreak,
                         sp.x, sp.y, sp.z, 1,
@@ -176,7 +173,6 @@ public class AstroFlightHandler {
                         0.01);
             }
 
-            // Continuous glowing line trailing from the dead center of the anti-gravity wheel when moving
             double prevX = player.getPersistentData().getDouble("astrotech_prev_wx");
             double prevY = player.getPersistentData().getDouble("astrotech_prev_wy");
             double prevZ = player.getPersistentData().getDouble("astrotech_prev_wz");

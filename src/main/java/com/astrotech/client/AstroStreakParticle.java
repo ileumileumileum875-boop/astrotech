@@ -23,13 +23,11 @@ public class AstroStreakParticle extends TextureSheetParticle {
         this.xd = xd;
         this.yd = yd;
         this.zd = zd;
-        // Thin & elongated streak appearance
         this.quadSize = 0.16F + this.random.nextFloat() * 0.06F;
         this.lifetime = 9 + this.random.nextInt(5);
         this.rCol = 1.0F;
         this.gCol = 0.78F + this.random.nextFloat() * 0.20F;
         this.bCol = 0.25F;
-        // Spin along with the anti-gravity wheel
         this.roll = this.random.nextFloat() * ((float) (Math.PI * 2.0));
         this.oRoll = this.roll;
         this.spinRate = 0.45F + this.random.nextFloat() * 0.35F;

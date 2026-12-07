@@ -6,7 +6,7 @@ license="MIT"
 modId="astrotech"
 version="1.0.0"
 displayName="Astro Tech: Anti-Gravity Suit"
-description="Astro Detainer X-harness backpack, spaced plasma anti-gravity wheel, core sparks, and rotating wheel-center energy streak trail."
+description="Astro Detainer faceted wheel casing, translucent rotating orange plasma & radial grid lines, and spinning chest core."
 
 [[dependencies.astrotech]]
     modId="forge"

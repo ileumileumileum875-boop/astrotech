@@ -22,7 +22,6 @@ public class AstroSparkParticle extends TextureSheetParticle {
         this.xd = xd;
         this.yd = yd;
         this.zd = zd;
-        // Small compact spark size so it hovers right around the chest core
         this.quadSize = 0.075F + this.random.nextFloat() * 0.045F;
         this.lifetime = 5 + this.random.nextInt(5);
         this.rCol = 1.0F;

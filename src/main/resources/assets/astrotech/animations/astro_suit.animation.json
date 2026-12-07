@@ -3,37 +3,8 @@
   "animations": {
     "animation.astro_suit.idle": {
       "loop": true,
-      "animation_length": 2.0,
-      "bones": {
-        "front_core_spinner": {
-          "rotation": {
-            "0.0": [
-              0,
-              0,
-              0
-            ],
-            "2.0": [
-              0,
-              0,
-              360
-            ]
-          }
-        },
-        "back_antigrav_wheel": {
-          "rotation": {
-            "0.0": [
-              0,
-              0,
-              0
-            ],
-            "2.0": [
-              0,
-              0,
-              -360
-            ]
-          }
-        }
-      }
+      "animation_length": 1.0,
+      "bones": {}
     }
   }
 }

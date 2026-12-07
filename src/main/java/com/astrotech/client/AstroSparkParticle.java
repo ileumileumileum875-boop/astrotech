@@ -1,5 +1,7 @@
 package com.astrotech.client;
 
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -14,22 +16,22 @@ public class AstroSparkParticle extends TextureSheetParticle {
                                  double xd, double yd, double zd, SpriteSet sprites) {
         super(level, x, y, z, xd, yd, zd);
         this.sprites = sprites;
-        this.friction = 0.88F;
+        this.friction = 0.72F;
         this.gravity = 0.0F;
         this.hasPhysics = false;
         this.xd = xd;
         this.yd = yd;
         this.zd = zd;
-        this.quadSize = 0.22F + this.random.nextFloat() * 0.16F;
-        this.lifetime = 8 + this.random.nextInt(8);
+        // Small compact spark size so it hovers right around the chest core
+        this.quadSize = 0.075F + this.random.nextFloat() * 0.045F;
+        this.lifetime = 5 + this.random.nextInt(5);
         this.rCol = 1.0F;
         this.gCol = 0.72F + this.random.nextFloat() * 0.25F;
         this.bCol = 0.2F;
         if (this.sprites != null) {
             try {
                 this.setSpriteFromAge(this.sprites);
-            } catch (Exception ignored) {
-                this.remove();
+            } catch (Throwable ignored) {
             }
         }
     }
@@ -40,11 +42,18 @@ public class AstroSparkParticle extends TextureSheetParticle {
         if (!this.removed && this.sprites != null) {
             try {
                 this.setSpriteFromAge(this.sprites);
-            } catch (Exception ignored) {
-                this.remove();
+            } catch (Throwable ignored) {
             }
             this.alpha = 1.0F - ((float) this.age / (float) this.lifetime);
         }
+    }
+
+    @Override
+    public void render(VertexConsumer buffer, Camera camera, float partialTicks) {
+        if (this.sprite == null) {
+            return;
+        }
+        super.render(buffer, camera, partialTicks);
     }
 
     @Override

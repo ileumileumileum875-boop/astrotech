@@ -12,16 +12,12 @@ import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.animatable.GeoItem;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.function.Consumer;
 
 public class AstroSuitItem extends ArmorItem implements GeoItem {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
-    private static final RawAnimation IDLE_ANIM = RawAnimation.begin().thenLoop("animation.astro_suit.idle");
 
     public AstroSuitItem(ArmorMaterial material, Type type, Properties properties) {
         super(material, type, properties);
@@ -46,10 +42,6 @@ public class AstroSuitItem extends ArmorItem implements GeoItem {
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this, "spin_controller", 0, state -> {
-            state.setAnimation(IDLE_ANIM);
-            return PlayState.CONTINUE;
-        }));
     }
 
     @Override
